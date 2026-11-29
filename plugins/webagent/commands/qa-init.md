@@ -20,8 +20,8 @@ Steps:
 5. Write steps that replay: one action per step, controls named by their visible label, every typed value a quoted literal
    (`type "qa+{{uid}}@example.com" into Email`; `{{uid}}` is new each run), `expect` as `shows "X"` / `address contains Y` / `does not show "Z"`.
    Keep it small: 5 to 8 cases, plain-language steps, `expect` as what the user sees, one `smoke` tagged per critical flow
-   (`priority: 1`; scale is 1 most important to 5, default 3), `local` target = the dev server URL (the agent opens a tunnel when
-   it tests it). Give every case an `id`. Use only the fields in the templates: the format is shared with the dashboard and CI.
+   (`priority: 1`; scale is 1 most important to 5, default 3), `local` target = the dev server URL (the agent connects your machine or opens a tunnel
+   when it tests it). Give every case an `id`. Use only the fields in the templates: the format is shared with the dashboard and CI.
    A YAML value that contains `: ` (colon and space) is quoted as a whole, or the file does not parse:
    `expect: 'shows "Total: $19.00"'`, never `expect: shows "Total: $19.00"`. Add a `key:` slug (for example `key: checkout-flow`): CI uses it to name the workflow.
 6. After writing, tell the user: commit `.webagent/` with the code (it holds no secrets), and run `/webagent:qa` next.
@@ -30,7 +30,7 @@ Steps:
    `${CLAUDE_PLUGIN_ROOT}/templates/github/webagent-qa.yml` to `.github/workflows/webagent-qa.yml`, changing only the `url:` line to the
    public https staging or preview URL the user gave (never localhost, never a guessed host; if there is none, keep the placeholder and say it must be replaced).
    Show the file before writing. Do not add inputs or change the `uses:` line. Then tell the user:
-   - Create an API key in the webagent dashboard, **API keys**, Create key (the **member** role is enough), and add it as the repository secret
+   - Create an API key in the webagent dashboard, **API keys**, Create key, Key type **CI only** (it can only start and read test runs), and add it as the repository secret
      `WEBAGENT_API_KEY` (GitHub: Settings, Secrets and variables, Actions, New repository secret). Never paste the key into a file or this chat.
      CI uses a key; it is not the plugin's sign-in.
    - Commit the workflow with `.webagent/`; the first pull request then gets the check and one PR comment.
